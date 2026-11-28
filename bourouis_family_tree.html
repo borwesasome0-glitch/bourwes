@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>شجرة عائلة بورويص</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #0f766e;
+  --primary-hover: #0d9488;
+  --primary-soft: #ccfbf1;
+  --accent: #b45309;
+  --accent-soft: #fef3c7;
+  --male: #0284c7;
+  --male-soft: #e0f2fe;
+  --female: #db2777;
+  --female-soft: #fce7f3;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  --radius: 14px;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #0f172a;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --primary: #14b8a6;
+  --primary-hover: #2dd4bf;
+  --primary-soft: rgba(20, 184, 166, 0.15);
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.15);
+  --male: #38bdf8;
+  --male-soft: rgba(56, 189, 248, 0.15);
+  --female: #f472b6;
+  --female-soft: rgba(244, 114, 182, 0.15);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.15);
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Cairo', sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+/* Header */
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+
+.header-top {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), #065f46);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.brand-title h1 {
+  font-family: 'Amiri', serif;
+  font-size: 22px;
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+.brand-title span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  color: #fff;
+}
+
+.btn-accent {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+
+.btn-accent:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: transparent;
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+/* Admin Banner */
+.admin-bar {
+  background: linear-gradient(90deg, #92400e, #b45309);
+  color: #fff;
+  padding: 8px 16px;
+  display: none;
+}
+
+body.admin-mode .admin-bar {
+  display: block;
+}
+
+.admin-bar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+/* Navigation & Search */
+.sub-header {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.view-tabs {
+  display: flex;
+  background: var(--surface);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  gap: 4px;
+}
+
+.view-tab {
+  padding: 7px 14px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.2s;
+}
+
+.view-tab.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  max-width: 380px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 9px 38px 9px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: var(--primary);
+}
+
+.search-box i {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.search-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  max-height: 280px;
+  overflow-y: auto;
+  z-index: 200;
+  display: none;
+}
+
+.search-item {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.search-item:last-child {
+  border-bottom: none;
+}
+
+.search-item:hover {
+  background: var(--primary-soft);
+}
+
+/* Family Heads Pills */
+.heads-nav {
+  max-width: 1200px;
+  margin: 0 auto 16px;
+  padding: 0 16px;
+}
+
+.heads-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+
+.head-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.2s;
+}
+
+.head-pill.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* Main Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+}
+
+/* Family Page Layout */
+.family-header-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.parents-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 14px;
+}
+
+.parent-card {
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.parent-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.parent-card.father {
+  border-right: 5px solid var(--male);
+}
+
+.parent-card.mother {
+  border-right: 5px solid var(--female);
+}
+
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.role-badge.male {
+  background: var(--male-soft);
+  color: var(--male);
+}
+
+.role-badge.female {
+  background: var(--female-soft);
+  color: var(--female);
+}
+
+.role-badge.twin {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.person-name {
+  font-size: 18px;
+  font-weight: 800;
+  margin-top: 4px;
+}
+
+.person-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Children Sections */
+.children-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.section-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.count-pill {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.members-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.member-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.member-card:hover {
+  border-color: var(--primary);
+  background: var(--surface);
+}
+
+.member-card.male-card {
+  border-right: 4px solid var(--male);
+}
+
+.member-card.female-card {
+  border-right: 4px solid var(--female);
+}
+
+.member-info {
+  flex: 1;
+}
+
+.member-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.member-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.member-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.member-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Full Tree View */
+.tree-wrapper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  display: none;
+}
+
+.tree-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tree-viewport {
+  width: 100%;
+  overflow: auto;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 24px 16px;
+  background: var(--surface-2);
+  min-height: 450px;
+}
+
+.tree {
+  display: inline-flex;
+  justify-content: center;
+  min-width: 100%;
+}
+
+.tree ul {
+  padding-top: 22px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.tree li {
+  text-align: center;
+  list-style-type: none;
+  position: relative;
+  padding: 22px 4px 0 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Tree Connectors (RTL friendly) */
+.tree li::before, .tree li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 22px;
+  border-top: 2px solid var(--border);
+}
+
+.tree li::before {
+  right: 50%;
+  border-left: 2px solid var(--border);
+}
+
+.tree li::after {
+  left: 50%;
+}
+
+.tree li:only-child::after, .tree li:only-child::before {
+  display: none;
+}
+
+.tree li:only-child {
+  padding-top: 0;
+}
+
+.tree li:first-child::before, .tree li:last-child::after {
+  border: 0 none;
+}
+
+.tree li:last-child::before {
+  border-left: 2px solid var(--border);
+  border-top-left-radius: 6px;
+}
+
+.tree li:first-child::after {
+  border-right: 2px solid var(--border);
+  border-top-right-radius: 6px;
+}
+
+.tree ul ul::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  border-left: 2px solid var(--border);
+  width: 0;
+  height: 22px;
+}
+
+.tree-node-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  min-width: 130px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tree-node-box:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.tree-node-box.male {
+  border-top: 3px solid var(--male);
+}
+
+.tree-node-box.female {
+  border-top: 3px solid var(--female);
+}
+
+.tree-node-name {
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.tree-node-spouse {
+  font-size: 11px;
+  color: var(--female);
+  margin-top: 3px;
+  padding-top: 3px;
+  border-top: 1px dashed var(--border);
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 500;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 480px;
+  padding: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h3 {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+}
+
+textarea.form-control {
+  min-height: 95px;
+  resize: vertical;
+}
+
+.bio-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+/* Admin only visibility */
+.admin-only {
+  display: none !important;
+}
+
+body.admin-mode .admin-only {
+  display: inline-flex !important;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-muted);
+  font-size: 13px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-sitemap"></i></div>
+      <div class="brand-title">
+        <h1>شجرة عائلة بورويص</h1>
+        <span id="statsText">جاري التحميل...</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn" onclick="toggleTheme()" title="تبديل المظهر">
+        <i class="fa-solid fa-circle-half-stroke"></i>
+      </button>
+      <button class="btn btn-accent" id="loginOpenBtn" onclick="openLoginModal()">
+        <i class="fa-solid fa-lock"></i>
+        <span>لوحة التحكم</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Admin Toolbar (Hidden for readers) -->
+  <div class="admin-bar">
+    <div class="admin-bar-inner">
+      <div>
+        <i class="fa-solid fa-shield-halved"></i>
+        <strong>وضع المطور (لوحة التحكم مفعلة)</strong> — يمكنك الآن الإضافة والتعديل والحذف
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="saveData(true)"><i class="fa-solid fa-floppy-disk"></i> حفظ</button>
+        <button class="btn btn-sm" onclick="exportJSON()"><i class="fa-solid fa-download"></i> تصدير نسخة</button>
+        <button class="btn btn-sm" onclick="document.getElementById('importFile').click()"><i class="fa-solid fa-upload"></i> استيراد</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+        <button class="btn btn-sm" onclick="openChangePassModal()"><i class="fa-solid fa-key"></i> كلمة المرور</button>
+        <button class="btn btn-sm" onclick="resetDefaultData()"><i class="fa-solid fa-rotate-left"></i> استعادة الافتراضي</button>
+        <button class="btn btn-sm btn-danger" onclick="logoutAdmin()"><i class="fa-solid fa-right-from-bracket"></i> خروج للقارئ</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Navigation & Search -->
+<div class="sub-header">
+  <div class="view-tabs">
+    <button class="view-tab active" id="tabFamilies" onclick="switchView('families')">
+      <i class="fa-solid fa-house-user"></i>
+      <span>أقسام الأسر</span>
+    </button>
+    <button class="view-tab" id="tabTree" onclick="switchView('tree')">
+      <i class="fa-solid fa-network-wired"></i>
+      <span>الشجرة الكاملة</span>
+    </button>
+  </div>
+
+  <div class="search-box">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" id="searchInput" placeholder="ابحث عن اسم في العائلة..." oninput="handleSearch(this.value)">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- Family Heads Quick Bar -->
+<div class="heads-nav" id="headsNav">
+  <div class="heads-scroll" id="headsScroll"></div>
+</div>
+
+<!-- Main Content -->
+<main class="container">
+  <!-- Family Page View -->
+  <div id="familyPageView"></div>
+
+  <!-- Full Tree View -->
+  <div class="tree-wrapper" id="fullTreeView">
+    <div class="tree-toolbar">
+      <span style="font-size:13px; color:var(--text-muted);"><i class="fa-solid fa-hand-pointer"></i> اضغط على أي اسم لعرض بطاقته وتفاصيله</span>
+      <button class="btn btn-sm btn-primary" onclick="centerTree()"><i class="fa-solid fa-crosshairs"></i> توسيط على الجد</button>
+    </div>
+    <div class="tree-viewport" id="treeViewport">
+      <div class="tree" id="treeRoot"></div>
+    </div>
+  </div>
+</main>
+
+<!-- Reader Info Modal -->
+<div class="modal-backdrop" id="readerModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="rName">الاسم</h3>
+      <button class="close-btn" onclick="closeModal('readerModal')">&times;</button>
+    </div>
+    <div id="rBadges" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;"></div>
+    <div style="font-size:13px; color:var(--text-muted); margin-bottom:8px;">
+      <i class="fa-solid fa-cake-candles"></i> <strong>تاريخ الميلاد:</strong> <span id="rDob">غير محدد</span>
+    </div>
+    <div style="font-size:13px; font-weight:700; margin-top:12px;">
+      <i class="fa-solid fa-address-card"></i> النبذة الشخصية:
+    </div>
+    <div class="bio-box" id="rBio"></div>
+    <div class="modal-footer" id="readerFooter"></div>
+  </div>
+</div>
+
+<!-- Admin Edit/Add Person Modal -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="editModalTitle">تعديل بيانات الفرد</h3>
+      <button class="close-btn" onclick="closeModal('editModal')">&times;</button>
+    </div>
+    <form onsubmit="savePersonForm(event)">
+      <input type="hidden" id="fMode">
+      <input type="hidden" id="fId">
+      <input type="hidden" id="fParentId">
+
+      <div class="form-group">
+        <label>الاسم الكامل</label>
+        <input type="text" class="form-control" id="fName" required placeholder="أدخل الاسم">
+      </div>
+
+      <div class="form-group" id="genderGroup">
+        <label>الجنس</label>
+        <select class="form-control" id="fGender">
+          <option value="male">ذكر (ابن)</option>
+          <option value="female">أنثى (ابنة)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>صفة إضافية (اختياري - مثال: توأم، الجد المؤسس)</label>
+        <input type="text" class="form-control" id="fNote" placeholder="مثال: توأم">
+      </div>
+
+      <div class="form-group">
+        <label>تاريخ الميلاد (اختياري)</label>
+        <input type="text" class="form-control" id="fDob" placeholder="مثال: 1995/05/12 أو 1995">
+      </div>
+
+      <div class="form-group">
+        <label>النبذة الشخصية</label>
+        <textarea class="form-control" id="fBio" placeholder="اكتب النبذة الشخصية هنا..."></textarea>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" id="deletePersonBtn" onclick="deleteCurrentPerson()" style="margin-left:auto;">
+          <i class="fa-solid fa-trash"></i> حذف
+        </button>
+        <button type="button" class="btn" onclick="closeModal('editModal')">إلغاء</button>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> حفظ البيانات</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Admin Login Modal -->
+<div class="modal-backdrop" id="loginModal">
+  <div class="modal" style="max-width:380px;">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-lock"></i> دخول لوحة تحكم المطور</h3>
+      <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+    </div>
+    <form onsubmit="submitLogin(event)">
+      <div class="form-group">
+        <label>كلمة المرور</label>
+        <input type="password" class="form-control" id="loginPassInput" required placeholder="أدخل كلمة مرور المطور">
+        <small style="color:var(--text-muted); display:block; margin-top:6px;">كلمة المرور الافتراضية: <strong>admin123</strong></small>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" onclick="closeModal('loginModal')">إلغاء</button>
+        <button type="submit" class="btn btn-primary">دخول</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Change Password Modal -->
+<div class="modal-backdrop" id="changePassModal">
+  <div class="modal" style="max-width:380px;">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-key"></i> تغيير كلمة مرور المطور</h3>
+      <button class="close-btn" onclick="closeModal('changePassModal')">&times;</button>
+    </div>
+    <form onsubmit="submitChangePass(event)">
+      <div class="form-group">
+        <label>كلمة المرور الجديدة</label>
+        <input type="password" class="form-control" id="newPassInput" required minlength="4" placeholder="أدخل كلمة المرور الجديدة">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" onclick="closeModal('changePassModal')">إلغاء</button>
+        <button type="submit" class="btn btn-primary">تحديث كلمة المرور</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'bourouis_family_tree_v2';
+const PASS_KEY = 'bourouis_admin_pass_v1';
+
+const defaultFamilyData = [
+  // الجد والزوجة
+  { id: 'p_root', name: 'أمحمد بورويص', gender: 'male', parentId: null, isSpouse: false, spouseId: 's_root', dob: '', bio: '', note: 'الجد المؤسس' },
+  { id: 's_root', name: 'مبروكة عوض', gender: 'female', parentId: null, isSpouse: true, spouseOf: 'p_root', dob: '', bio: '', note: '' },
+
+  // أبناء الجد أمحمد بورويص (الذكور)
+  { id: 'p_mohamed', name: 'محمد أمحمد بورويص', gender: 'male', parentId: 'p_root', isSpouse: false, spouseId: 's_mohamed', dob: '', bio: '', note: '' },
+  { id: 's_mohamed', name: 'مديحة بن ناصر', gender: 'female', parentId: null, isSpouse: true, spouseOf: 'p_mohamed', dob: '', bio: '', note: '' },
+
+  { id: 'p_abdulrahman', name: 'عبدالرحمان أمحمد بورويص', gender: 'male', parentId: 'p_root', isSpouse: false, spouseId: 's_abdulrahman', dob: '', bio: '', note: '' },
+  { id: 's_abdulrahman', name: 'أنوار بن علي', gender: 'female', parentId: null, isSpouse: true, spouseOf: 'p_abdulrahman', dob: '', bio: '', note: '' },
+
+  { id: 'p_abdulwahid', name: 'عبد الواحد أمحمد بورويص', gender: 'male', parentId: 'p_root', isSpouse: false, spouseId: 's_abdulwahid', dob: '', bio: '', note: '' },
+  { id: 's_abdulwahid', name: 'مروة بن ناصر', gender: 'female', parentId: null, isSpouse: true, spouseOf: 'p_abdulwahid', dob: '', bio: '', note: '' },
+
+  { id: 'p_abdulqader', name: 'عبد القادر أمحمد بورويص', gender: 'male', parentId: 'p_root', isSpouse: false, spouseId: 's_abdulqader', dob: '', bio: '', note: '' },
+  { id: 's_abdulqader', name: 'غادة القماطي', gender: 'female', parentId: null, isSpouse: true, spouseOf: 'p_abdulqader', dob: '', bio: '', note: '' },
+
+  { id: 'p_abdulhamid', name: 'عبد الحميد أمحمد بورويص', gender: 'male', parentId: 'p_root', isSpouse: false, spouseId: 's_abdulhamid', dob: '', bio: '', note: '' },
+  { id: 's_abdulhamid', name: 'ياسمين', gender: 'female', parentId: null, isSpouse: true, spouseOf: 'p_abdulhamid', dob: '', bio: '', note: '' },
+
+  { id: 'p_abdulhafiz', name: 'عبد الحفيظ أمحمد بورويص', gender: 'male', parentId: 'p_root', isSpouse: false, spouseId: 's_abdulhafiz', dob: '', bio: '', note: '' },
+  { id: 's_abdulhafiz', name: 'مروة العماري', gender: 'female', parentId: null, isSpouse: true, spouseOf: 'p_abdulhafiz', dob: '', bio: '', note: '' },
+
+  // بنات الجد أمحمد بورويص
+  { id: 'd_khadija', name: 'خديجة أمحمد بورويص', gender: 'female', parentId: 'p_root', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'd_manani', name: 'مناني أمحمد بورويص', gender: 'female', parentId: 'p_root', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'd_halima', name: 'حليمة أمحمد بورويص', gender: 'female', parentId: 'p_root', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'd_nawara', name: 'نوارة أمحمد بورويص', gender: 'female', parentId: 'p_root', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'd_hamida', name: 'حميدة أمحمد بورويص', gender: 'female', parentId: 'p_root', isSpouse: false, dob: '', bio: '', note: '' },
+
+  // أبناء وبنات محمد بورويص
+  { id: 'p_amhamed_m', name: 'أمحمد محمد بورويص', gender: 'male', parentId: 'p_mohamed', isSpouse: false, spouseId: 's_amhamed_m', dob: '', bio: '', note: '' },
+  { id: 's_amhamed_m', name: 'أسماء', gender: 'female', parentId: null, isSpouse: true, spouseOf: 'p_amhamed_m', dob: '', bio: '', note: '' },
+  { id: 'c_m_2', name: 'المنتصر', gender: 'male', parentId: 'p_mohamed', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_m_3', name: 'المعتصم', gender: 'male', parentId: 'p_mohamed', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_m_4', name: 'عبد الباسط', gender: 'male', parentId: 'p_mohamed', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_m_5', name: 'عبد الوهاب', gender: 'male', parentId: 'p_mohamed', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_m_6', name: 'مبروكة', gender: 'female', parentId: 'p_mohamed', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_m_7', name: 'ملاك', gender: 'female', parentId: 'p_mohamed', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_m_8', name: 'مودة', gender: 'female', parentId: 'p_mohamed', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_m_9', name: 'خديجة', gender: 'female', parentId: 'p_mohamed', isSpouse: false, dob: '', bio: '', note: '' },
+
+  // أبناء وبنات عبدالرحمان بورويص
+  { id: 'c_ar_1', name: 'مؤيد', gender: 'male', parentId: 'p_abdulrahman', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_ar_2', name: 'عامر', gender: 'male', parentId: 'p_abdulrahman', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_ar_3', name: 'مهند', gender: 'male', parentId: 'p_abdulrahman', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_ar_4', name: 'آية', gender: 'female', parentId: 'p_abdulrahman', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_ar_5', name: 'إيمان', gender: 'female', parentId: 'p_abdulrahman', isSpouse: false, dob: '', bio: '', note: '' },
+
+  // أبناء وبنات عبد الواحد بورويص
+  { id: 'c_aw_1', name: 'عبدالله', gender: 'male', parentId: 'p_abdulwahid', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_aw_2', name: 'إسراء', gender: 'female', parentId: 'p_abdulwahid', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_aw_3', name: 'تقوى', gender: 'female', parentId: 'p_abdulwahid', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_aw_4', name: 'ضحى', gender: 'female', parentId: 'p_abdulwahid', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_aw_5', name: 'أروى', gender: 'female', parentId: 'p_abdulwahid', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_aw_6', name: 'نهى', gender: 'female', parentId: 'p_abdulwahid', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_aw_7', name: 'إيلاف', gender: 'female', parentId: 'p_abdulwahid', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_aw_8', name: 'ريتال', gender: 'female', parentId: 'p_abdulwahid', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_aw_9', name: 'تسنيم', gender: 'female', parentId: 'p_abdulwahid', isSpouse: false, dob: '', bio: '', note: '' },
+
+  // أبناء وبنات عبد القادر بورويص
+  { id: 'c_aq_1', name: 'سراج', gender: 'male', parentId: 'p_abdulqader', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_aq_2', name: 'زكريا', gender: 'male', parentId: 'p_abdulqader', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_aq_3', name: 'إبراهيم', gender: 'male', parentId: 'p_abdulqader', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_aq_4', name: 'سندس', gender: 'female', parentId: 'p_abdulqader', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_aq_5', name: 'شهد', gender: 'female', parentId: 'p_abdulqader', isSpouse: false, dob: '', bio: '', note: '' },
+
+  // أبناء وبنات عبد الحميد بورويص
+  { id: 'c_ah_1', name: 'محمد', gender: 'male', parentId: 'p_abdulhamid', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_ah_2', name: 'علي', gender: 'male', parentId: 'p_abdulhamid', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_ah_3', name: 'آلاء', gender: 'female', parentId: 'p_abdulhamid', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_ah_4', name: 'هناء', gender: 'female', parentId: 'p_abdulhamid', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_ah_5', name: 'تسنيم', gender: 'female', parentId: 'p_abdulhamid', isSpouse: false, dob: '', bio: '', note: '' },
+
+  // أبناء وبنات عبد الحفيظ بورويص
+  { id: 'c_af_1', name: 'محمد', gender: 'male', parentId: 'p_abdulhafiz', isSpouse: false, dob: '', bio: '', note: 'توأم' },
+  { id: 'c_af_2', name: 'إدريس', gender: 'male', parentId: 'p_abdulhafiz', isSpouse: false, dob: '', bio: '', note: 'توأم' },
+  { id: 'c_af_3', name: 'يحيى', gender: 'male', parentId: 'p_abdulhafiz', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_af_4', name: 'مبروكة', gender: 'female', parentId: 'p_abdulhafiz', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_af_5', name: 'لمية', gender: 'female', parentId: 'p_abdulhafiz', isSpouse: false, dob: '', bio: '', note: '' },
+  { id: 'c_af_6', name: 'جود', gender: 'female', parentId: 'p_abdulhafiz', isSpouse: false, dob: '', bio: '', note: '' },
+
+  // أبناء الأبناء (أمحمد محمد بورويص)
+  { id: 'c_am_1', name: 'لينا', gender: 'female', parentId: 'p_amhamed_m', isSpouse: false, dob: '', bio: '', note: '' }
+];
+
+let people = [];
+let currentHeadId = 'p_root';
+let currentView = 'families';
+let isAdmin = false;
+
+function init() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    try {
+      people = JSON.parse(saved);
+    } catch (e) {
+      people = JSON.parse(JSON.stringify(defaultFamilyData));
+    }
+  } else {
+    people = JSON.parse(JSON.stringify(defaultFamilyData));
+    saveData(false);
+  }
+
+  if (localStorage.getItem('bourouis_theme') === 'dark') {
+    document.body.classList.add('dark');
+  }
+
+  renderAll();
+}
+
+function saveData(notify = false) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(people));
+  if (notify) {
+    alert('تم حفظ جميع التغييرات بنجاح!');
+  }
+}
+
+function getPerson(id) {
+  return people.find(p => p.id === id);
+}
+
+function getChildren(parentId) {
+  return people.filter(p => p.parentId === parentId && !p.isSpouse);
+}
+
+function getFamilyHeads() {
+  return people.filter(p => !p.isSpouse && (p.id === 'p_root' || p.spouseId || getChildren(p.id).length > 0));
+}
+
+function renderAll() {
+  updateStats();
+  renderHeadsNav();
+  renderFamilyPage(currentHeadId);
+  renderFullTree();
+}
+
+function updateStats() {
+  const total = people.length;
+  const males = people.filter(p => p.gender === 'male').length;
+  const females = people.filter(p => p.gender === 'female').length;
+  document.getElementById('statsText').textContent = `إجمالي الأفراد: ${total} • ذكور: ${males} • إناث: ${females}`;
+}
+
+function renderHeadsNav() {
+  const heads = getFamilyHeads();
+  const container = document.getElementById('headsScroll');
+  container.innerHTML = heads.map(h => {
+    const active = h.id === currentHeadId ? 'active' : '';
+    const icon = h.id === 'p_root' ? 'fa-crown' : 'fa-user-tie';
+    return `<button class="head-pill ${active}" onclick="selectFamilyHead('${h.id}')">
+      <i class="fa-solid ${icon}"></i>
+      <span>أسرة ${h.name}</span>
+    </button>`;
+  }).join('');
+}
+
+function selectFamilyHead(id) {
+  currentHeadId = id;
+  if (currentView !== 'families') {
+    switchView('families');
+  }
+  renderHeadsNav();
+  renderFamilyPage(id);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderFamilyPage(headId) {
+  let head = getPerson(headId);
+  if (!head) {
+    head = getPerson('p_root');
+    currentHeadId = 'p_root';
+  }
+
+  const spouse = head.spouseId ? getPerson(head.spouseId) : null;
+  const children = getChildren(head.id);
+  const sons = children.filter(c => c.gender === 'male');
+  const daughters = children.filter(c => c.gender === 'female');
+  const fatherOfHead = head.parentId ? getPerson(head.parentId) : null;
+
+  let html = `
+    <div class="family-header-card">
+      <div class="breadcrumb">
+        ${fatherOfHead ? `
+          <button class="btn btn-sm" onclick="selectFamilyHead('${fatherOfHead.id}')">
+            <i class="fa-solid fa-arrow-right"></i> العودة لأسرة ${fatherOfHead.name}
+          </button>
+        ` : `<span class="role-badge twin"><i class="fa-solid fa-star"></i> الجيل المؤسس</span>`}
+        <span style="font-size:13px; color:var(--text-muted); margin-right:auto;">
+          عدد الأبناء: <strong>${sons.length}</strong> • عدد البنات: <strong>${daughters.length}</strong>
+        </span>
+      </div>
+
+      <div class="parents-grid">
+        <!-- Head Card -->
+        <div class="parent-card father" onclick="handlePersonClick('${head.id}')">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="role-badge male"><i class="fa-solid fa-user-tie"></i> ولي الأمر</span>
+              ${head.note ? `<span class="role-badge twin">${head.note}</span>` : ''}
+            </div>
+            <div class="person-name">${head.name}</div>
+          </div>
+          <div class="person-meta">
+            <span><i class="fa-solid fa-cake-candles"></i> ${head.dob || 'تاريخ الميلاد غير محدد'}</span>
+            <span><i class="fa-solid fa-file-lines"></i> ${head.bio ? 'توجد نبذة شخصية' : 'اضغط للتفاصيل'}</span>
+          </div>
+        </div>
+
+        <!-- Spouse Card -->
+        ${spouse ? `
+          <div class="parent-card mother" onclick="handlePersonClick('${spouse.id}')">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="role-badge female"><i class="fa-solid fa-user"></i> الزوجة</span>
+                ${spouse.note ? `<span class="role-badge twin">${spouse.note}</span>` : ''}
+              </div>
+              <div class="person-name">${spouse.name}</div>
+            </div>
+            <div class="person-meta">
+              <span><i class="fa-solid fa-cake-candles"></i> ${spouse.dob || 'تاريخ الميلاد غير محدد'}</span>
+              <span><i class="fa-solid fa-file-lines"></i> ${spouse.bio ? 'توجد نبذة شخصية' : 'اضغط للتفاصيل'}</span>
+            </div>
+          </div>
+        ` : `
+          <div class="parent-card mother" style="justify-content:center; align-items:center; text-align:center; border-style:dashed;">
+            <span style="color:var(--text-muted); font-size:13px;">لم تُضف بيانات الزوجة بعد</span>
+            <button class="btn btn-sm btn-primary admin-only" onclick="event.stopPropagation(); openAddSpouseModal('${head.id}')">
+              <i class="fa-solid fa-plus"></i> إضافة الزوجة
+            </button>
+          </div>
+        `}
+      </div>
+    </div>
+
+    <div class="children-columns">
+      <!-- Sons Section -->
+      <div class="section-box">
+        <div class="section-header">
+          <div class="section-title" style="color:var(--male);">
+            <i class="fa-solid fa-mars"></i>
+            <span>الأبناء (الذكور)</span>
+            <span class="count-pill">${sons.length}</span>
+          </div>
+          <button class="btn btn-sm btn-primary admin-only" onclick="openAddChildModal('${head.id}', 'male')">
+            <i class="fa-solid fa-plus"></i> إضافة ابن
+          </button>
+        </div>
+        <div class="members-list">
+          ${sons.length === 0 ? `<div class="empty-state">لا يوجد أبناء مسجلون حالياً</div>` : sons.map(son => {
+            const hasOwnFamily = son.spouseId || getChildren(son.id).length > 0;
+            return `
+              <div class="member-card male-card" onclick="handlePersonClick('${son.id}')">
+                <div class="member-info">
+                  <div class="member-title-row">
+                    <span class="member-title">${son.name}</span>
+                    ${son.note ? `<span class="role-badge twin">${son.note}</span>` : ''}
+                  </div>
+                  <div class="member-sub">
+                    ${son.dob ? `مواليد: ${son.dob}` : 'اضغط لعرض النبذة والتفاصيل'}
+                  </div>
+                </div>
+                <div class="member-actions" onclick="event.stopPropagation()">
+                  ${hasOwnFamily ? `
+                    <button class="btn btn-sm btn-primary" onclick="selectFamilyHead('${son.id}')">
+                      <i class="fa-solid fa-people-roof"></i> صفحة أسرته
+                    </button>
+                  ` : `
+                    <button class="btn btn-sm admin-only" onclick="selectFamilyHead('${son.id}')" title="إنشاء صفحة أسرة مستقلة لهذا الابن">
+                      <i class="fa-solid fa-folder-plus"></i> فتح أسرة
+                    </button>
+                  `}
+                  <button class="btn btn-sm admin-only" onclick="openEditModal('${son.id}')" title="تعديل">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      <!-- Daughters Section -->
+      <div class="section-box">
+        <div class="section-header">
+          <div class="section-title" style="color:var(--female);">
+            <i class="fa-solid fa-venus"></i>
+            <span>البنات (الإناث)</span>
+            <span class="count-pill">${daughters.length}</span>
+          </div>
+          <button class="btn btn-sm btn-primary admin-only" onclick="openAddChildModal('${head.id}', 'female')">
+            <i class="fa-solid fa-plus"></i> إضافة ابنة
+          </button>
+        </div>
+        <div class="members-list">
+          ${daughters.length === 0 ? `<div class="empty-state">لا توجد بنات مسجلات حالياً</div>` : daughters.map(daughter => `
+            <div class="member-card female-card" onclick="handlePersonClick('${daughter.id}')">
+              <div class="member-info">
+                <div class="member-title-row">
+                  <span class="member-title">${daughter.name}</span>
+                  ${daughter.note ? `<span class="role-badge twin">${daughter.note}</span>` : ''}
+                </div>
+                <div class="member-sub">
+                  ${daughter.dob ? `مواليد: ${daughter.dob}` : 'اضغط لعرض النبذة والتفاصيل'}
+                </div>
+              </div>
+              <div class="member-actions" onclick="event.stopPropagation()">
+                <button class="btn btn-sm admin-only" onclick="openEditModal('${daughter.id}')" title="تعديل">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('familyPageView').innerHTML = html;
+}
+
+/* Full Tree Renderer */
+function buildTreeHTML(personId) {
+  const person = getPerson(personId);
+  if (!person) return '';
+  const spouse = person.spouseId ? getPerson(person.spouseId) : null;
+  const children = getChildren(person.id);
+
+  let html = `<li>
+    <div class="tree-node-box ${person.gender}" onclick="handlePersonClick('${person.id}')">
+      <div class="tree-node-name">${person.name}</div>
+      ${person.note ? `<div style="font-size:10px; color:var(--accent); font-weight:700;">(${person.note})</div>` : ''}
+      ${spouse ? `<div class="tree-node-spouse" onclick="event.stopPropagation(); handlePersonClick('${spouse.id}')">الزوجة: ${spouse.name}</div>` : ''}
+    </div>`;
+
+  if (children.length > 0) {
+    html += `<ul>${children.map(c => buildTreeHTML(c.id)).join('')}</ul>`;
+  }
+
+  html += `</li>`;
+  return html;
+}
+
+function renderFullTree() {
+  const root = getPerson('p_root');
+  if (!root) return;
+  document.getElementById('treeRoot').innerHTML = `<ul>${buildTreeHTML(root.id)}</ul>`;
+}
+
+function centerTree() {
+  const vp = document.getElementById('treeViewport');
+  vp.scrollLeft = (vp.scrollWidth - vp.clientWidth) / 2;
+}
+
+function switchView(view) {
+  currentView = view;
+  document.getElementById('tabFamilies').classList.toggle('active', view === 'families');
+  document.getElementById('tabTree').classList.toggle('active', view === 'tree');
+  document.getElementById('familyPageView').style.display = view === 'families' ? 'block' : 'none';
+  document.getElementById('headsNav').style.display = view === 'families' ? 'block' : 'none';
+  document.getElementById('fullTreeView').style.display = view === 'tree' ? 'block' : 'none';
+  if (view === 'tree') {
+    setTimeout(centerTree, 50);
+  }
+}
+
+/* Click Handler (Reader vs Admin) */
+function handlePersonClick(id) {
+  if (isAdmin) {
+    openEditModal(id);
+  } else {
+    openReaderModal(id);
+  }
+}
+
+function openReaderModal(id) {
+  const p = getPerson(id);
+  if (!p) return;
+
+  document.getElementById('rName').textContent = p.name;
+  const genderLabel = p.isSpouse ? 'الزوجة' : (p.gender === 'male' ? 'ذكر' : 'أنثى');
+  let badges = `<span class="role-badge ${p.gender}">${genderLabel}</span>`;
+  if (p.note) badges += `<span class="role-badge twin">${p.note}</span>`;
+  document.getElementById('rBadges').innerHTML = badges;
+
+  document.getElementById('rDob').textContent = p.dob && p.dob.trim() !== '' ? p.dob : 'غير محدد';
+  document.getElementById('rBio').textContent = p.bio && p.bio.trim() !== '' ? p.bio : 'لم تُضف نبذة شخصية لهذا الفرد بعد.';
+
+  let footerHtml = `<button class="btn" onclick="closeModal('readerModal')">إغلاق</button>`;
+  if (!p.isSpouse && (p.spouseId || getChildren(p.id).length > 0)) {
+    footerHtml = `
+      <button class="btn btn-primary" onclick="closeModal('readerModal'); selectFamilyHead('${p.id}')">
+        <i class="fa-solid fa-people-roof"></i> عرض صفحة أسرته
+      </button>
+      ${footerHtml}
+    `;
+  }
+  document.getElementById('readerFooter').innerHTML = footerHtml;
+  document.getElementById('readerModal').classList.add('open');
+}
+
+/* Admin Modals */
+function openEditModal(id) {
+  const p = getPerson(id);
+  if (!p) return;
+
+  document.getElementById('editModalTitle').textContent = 'تعديل بيانات: ' + p.name;
+  document.getElementById('fMode').value = 'edit';
+  document.getElementById('fId').value = p.id;
+  document.getElementById('fParentId').value = p.parentId || '';
+  document.getElementById('fName').value = p.name;
+  document.getElementById('fGender').value = p.gender;
+  document.getElementById('fNote').value = p.note || '';
+  document.getElementById('fDob').value = p.dob || '';
+  document.getElementById('fBio').value = p.bio || '';
+
+  document.getElementById('genderGroup').style.display = p.isSpouse ? 'none' : 'block';
+  document.getElementById('deletePersonBtn').style.display = p.id === 'p_root' ? 'none' : 'inline-flex';
+  document.getElementById('editModal').classList.add('open');
+}
+
+function openAddChildModal(parentId, defaultGender) {
+  document.getElementById('editModalTitle').textContent = defaultGender === 'male' ? 'إضافة ابن جديد' : 'إضافة ابنة جديدة';
+  document.getElementById('fMode').value = 'add_child';
+  document.getElementById('fId').value = '';
+  document.getElementById('fParentId').value = parentId;
+  document.getElementById('fName').value = '';
+  document.getElementById('fGender').value = defaultGender;
+  document.getElementById('fNote').value = '';
+  document.getElementById('fDob').value = '';
+  document.getElementById('fBio').value = '';
+
+  document.getElementById('genderGroup').style.display = 'block';
+  document.getElementById('deletePersonBtn').style.display = 'none';
+  document.getElementById('editModal').classList.add('open');
+}
+
+function openAddSpouseModal(husbandId) {
+  document.getElementById('editModalTitle').textContent = 'إضافة بيانات الزوجة';
+  document.getElementById('fMode').value = 'add_spouse';
+  document.getElementById('fId').value = '';
+  document.getElementById('fParentId').value = husbandId;
+  document.getElementById('fName').value = '';
+  document.getElementById('fGender').value = 'female';
+  document.getElementById('fNote').value = '';
+  document.getElementById('fDob').value = '';
+  document.getElementById('fBio').value = '';
+
+  document.getElementById('genderGroup').style.display = 'none';
+  document.getElementById('deletePersonBtn').style.display = 'none';
+  document.getElementById('editModal').classList.add('open');
+}
+
+function savePersonForm(e) {
+  e.preventDefault();
+  const mode = document.getElementById('fMode').value;
+  const id = document.getElementById('fId').value;
+  const parentId = document.getElementById('fParentId').value;
+  const name = document.getElementById('fName').value.trim();
+  const gender = document.getElementById('fGender').value;
+  const note = document.getElementById('fNote').value.trim();
+  const dob = document.getElementById('fDob').value.trim();
+  const bio = document.getElementById('fBio').value;
+
+  if (!name) return;
+
+  if (mode === 'edit') {
+    const p = getPerson(id);
+    if (p) {
+      p.name = name;
+      if (!p.isSpouse) p.gender = gender;
+      p.note = note;
+      p.dob = dob;
+      p.bio = bio;
+    }
+  } else if (mode === 'add_child') {
+    const newId = 'p_' + Date.now();
+    people.push({
+      id: newId,
+      name,
+      gender,
+      parentId,
+      isSpouse: false,
+      dob,
+      bio,
+      note
+    });
+  } else if (mode === 'add_spouse') {
+    const husband = getPerson(parentId);
+    if (husband) {
+      const spouseId = 's_' + Date.now();
+      people.push({
+        id: spouseId,
+        name,
+        gender: 'female',
+        parentId: null,
+        isSpouse: true,
+        spouseOf: husband.id,
+        dob,
+        bio,
+        note
+      });
+      husband.spouseId = spouseId;
+    }
+  }
+
+  saveData(false);
+  closeModal('editModal');
+  renderAll();
+}
+
+function deleteCurrentPerson() {
+  const id = document.getElementById('fId').value;
+  const p = getPerson(id);
+  if (!p || p.id === 'p_root') return;
+
+  if (!confirm(`هل أنت متأكد من حذف "${p.name}"؟ سيتم حذف أي فروع مرتبطة به أيضاً.`)) return;
+
+  if (p.isSpouse && p.spouseOf) {
+    const husband = getPerson(p.spouseOf);
+    if (husband) delete husband.spouseId;
+    people = people.filter(item => item.id !== id);
+  } else {
+    const toDelete = new Set();
+    function collect(targetId) {
+      toDelete.add(targetId);
+      const target = getPerson(targetId);
+      if (target && target.spouseId) toDelete.add(target.spouseId);
+      getChildren(targetId).forEach(c => collect(c.id));
+    }
+    collect(id);
+    people = people.filter(item => !toDelete.has(item.id));
+  }
+
+  saveData(false);
+  closeModal('editModal');
+  renderAll();
+}
+
+/* Search */
+function handleSearch(query) {
+  const box = document.getElementById('searchResults');
+  const q = query.trim().toLowerCase();
+  if (!q) {
+    box.style.display = 'none';
+    return;
+  }
+
+  const matches = people.filter(p => p.name.toLowerCase().includes(q));
+  if (matches.length === 0) {
+    box.innerHTML = `<div class="search-item" style="color:var(--text-muted);">لا توجد نتائج مطابقة</div>`;
+  } else {
+    box.innerHTML = matches.map(m => {
+      let targetFamilyId = 'p_root';
+      if (m.isSpouse && m.spouseOf) targetFamilyId = m.spouseOf;
+      else if (m.spouseId || getChildren(m.id).length > 0) targetFamilyId = m.id;
+      else if (m.parentId) targetFamilyId = m.parentId;
+
+      return `<div class="search-item" onclick="goToSearchResult('${m.id}', '${targetFamilyId}')">
+        <span><strong>${m.name}</strong></span>
+        <span class="role-badge ${m.gender}">${m.isSpouse ? 'زوجة' : (m.gender === 'male' ? 'ذكر' : 'أنثى')}</span>
+      </div>`;
+    }).join('');
+  }
+  box.style.display = 'block';
+}
+
+function goToSearchResult(personId, familyHeadId) {
+  document.getElementById('searchResults').style.display = 'none';
+  document.getElementById('searchInput').value = '';
+  selectFamilyHead(familyHeadId);
+  handlePersonClick(personId);
+}
+
+/* Auth & Security */
+function getAdminPass() {
+  return localStorage.getItem(PASS_KEY) || 'admin123';
+}
+
+function openLoginModal() {
+  document.getElementById('loginPassInput').value = '';
+  document.getElementById('loginModal').classList.add('open');
+  setTimeout(() => document.getElementById('loginPassInput').focus(), 100);
+}
+
+function submitLogin(e) {
+  e.preventDefault();
+  const entered = document.getElementById('loginPassInput').value;
+  if (entered === getAdminPass()) {
+    isAdmin = true;
+    document.body.classList.add('admin-mode');
+    document.getElementById('loginOpenBtn').style.display = 'none';
+    closeModal('loginModal');
+    renderAll();
+  } else {
+    alert('كلمة المرور غير صحيحة!');
+  }
+}
+
+function logoutAdmin() {
+  isAdmin = false;
+  document.body.classList.remove('admin-mode');
+  document.getElementById('loginOpenBtn').style.display = 'inline-flex';
+  renderAll();
+}
+
+function openChangePassModal() {
+  document.getElementById('newPassInput').value = '';
+  document.getElementById('changePassModal').classList.add('open');
+}
+
+function submitChangePass(e) {
+  e.preventDefault();
+  const newPass = document.getElementById('newPassInput').value.trim();
+  if (newPass.length < 4) return;
+  localStorage.setItem(PASS_KEY, newPass);
+  closeModal('changePassModal');
+  alert('تم تحديث كلمة مرور المطور بنجاح!');
+}
+
+/* Backup & Reset */
+function exportJSON() {
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(people, null, 2));
+  const a = document.createElement('a');
+  a.setAttribute("href", dataStr);
+  a.setAttribute("download", "bourouis_family_tree.json");
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const imported = JSON.parse(e.target.result);
+      if (Array.isArray(imported) && imported.length > 0) {
+        people = imported;
+        saveData(true);
+        renderAll();
+      } else {
+        alert('ملف غير صالح.');
+      }
+    } catch (err) {
+      alert('حدث خطأ أثناء قراءة الملف.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetDefaultData() {
+  if (!confirm('هل تريد استعادة البيانات الأصلية للشجرة؟ سيتم مسح أي تعديلات غير محفوظة في نسخة احتياطية.')) return;
+  people = JSON.parse(JSON.stringify(defaultFamilyData));
+  saveData(false);
+  currentHeadId = 'p_root';
+  renderAll();
+}
+
+/* Helpers */
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function toggleTheme() {
+  document.body.classList.toggle('dark');
+  localStorage.setItem('bourouis_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+}
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.search-box')) {
+    document.getElementById('searchResults').style.display = 'none';
+  }
+});
+
+init();
+</script>
+</body>
+</html>
